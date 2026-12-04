@@ -3,7 +3,7 @@ import { fetchIndexData, deletePath, newUrl, pushHistory } from "@/api/dufs"
 import { formatFileSize, formatDirSize, pathsToEntries, fileLinkUrl, copyText } from "@/lib/utils"
 import { Download, Trash2, ArrowRightLeft, FolderSymlink, FileSymlink, Folder, Copy } from "lucide-react"
 import { VscFileIcon } from "@/components/file-tree/VscFileIcon"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { DeleteDialog } from "@/components/dialogs/DeleteDialog"
 import { MoveRenameDialog } from "@/components/dialogs/MoveRenameDialog"
 import { Button } from "@/components/ui/button"
@@ -23,7 +23,12 @@ export function IconView() {
   const { state, dispatch } = useAppState()
   const [deleteTarget, setDeleteTarget] = useState<PathItem | null>(null)
   const [moveTarget, setMoveTarget] = useState<PathItem | null>(null)
-  const [sort, setSort] = useState<{ key: string; order: "asc" | "desc" }>({ key: "name", order: "asc" })
+  const [sort, setSort] = useState<{ key: string; order: "asc" | "desc" }>({ key: "mtime", order: "desc" })
+
+  // Each directory opens newest-first by default.
+  useEffect(() => {
+    setSort({ key: "mtime", order: "desc" })
+  }, [state.currentPath])
 
   if (!state.currentData || !state.currentData.paths?.length) return null
 
