@@ -9,7 +9,7 @@
 #   DUFS_BIND=0.0.0.0       Bind address
 #   DUFS_SERVE_DIR=/        Directory to serve
 #   DUFS_ASSETS_DIR=dist    Assets directory (built customized UI)
-#   DUFS_RUNTIME_DIR=/tmp/opencode   Where pid/log files live
+#   DUFS_RUNTIME_DIR=/tmp/opencode   Where the pid file lives
 
 set -euo pipefail
 
@@ -20,7 +20,6 @@ PORT="${DUFS_PORT:-8081}"
 BIND="${DUFS_BIND:-0.0.0.0}"
 RUNTIME_DIR="${DUFS_RUNTIME_DIR:-/tmp/opencode}"
 PID_FILE="$RUNTIME_DIR/dufs-$PORT.pid"
-LOG_FILE="$RUNTIME_DIR/dufs-$PORT.log"
 ACTION="${1:-start}"
 
 mkdir -p "$RUNTIME_DIR"
@@ -97,11 +96,12 @@ do_start() {
   info "serving $SERVE_DIR on $BIND:$PORT"
   info "assets: $ASSETS_DIR"
 
-  # New session so the server survives the launching shell/terminal.
-  setsid bash -c 'echo $$ >"$0"; exec "$@"' \
+  # nohup + new session so the server survives the launching shell/terminal.
+  # All output is discarded.
+  nohup setsid bash -c 'echo $$ >"$0"; exec "$@"' \
     "$PID_FILE" dufs "$SERVE_DIR" \
     -p "$PORT" --bind "$BIND" --allow-all --assets "$ASSETS_DIR" \
-    >"$LOG_FILE" 2>&1 </dev/null &
+    >/dev/null 2>&1 </dev/null &
 
   local i
   for i in $(seq 1 40); do
@@ -112,14 +112,13 @@ do_start() {
       local ip
       ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
       [[ -n "$ip" ]] && info "network: http://$ip:$PORT/"
-      info "log:     $LOG_FILE"
+      info "log:     /dev/null"
       return 0
     fi
     sleep 0.25
   done
 
-  warn "dufs did not respond; last log lines:"
-  tail -n 20 "$LOG_FILE" >&2 || true
+  warn "dufs did not respond on port $PORT (logs are discarded)"
   rm -f "$PID_FILE"
   exit 1
 }
