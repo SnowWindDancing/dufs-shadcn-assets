@@ -8,7 +8,7 @@ function getInitialTheme(): boolean {
   if (typeof window === "undefined") return false
   const stored = localStorage.getItem(THEME_KEY)
   if (stored !== null) return stored === "dark"
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
+  return true
 }
 
 export function ThemeToggle() {

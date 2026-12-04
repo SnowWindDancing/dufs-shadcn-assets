@@ -177,3 +177,18 @@
     background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
   }
 }
+html.dark { color-scheme: dark; }
+.dark .ofv-root {
+  --ofv-bg:#0a0a0a; --ofv-surface:#111111; --ofv-surface-muted:#141414;
+  --ofv-text:#ededed; --ofv-text-muted:#a1a1a1; --ofv-border:#ffffff1a;
+  --ofv-button-hover:#ffffff14; --ofv-highlight:#f59e0b55;
+  --ofv-accent:#c9a86a; --ofv-accent-soft:#c9a86a33;
+  --ofv-toolbar-bg:var(--ofv-surface); color-scheme:dark;
+}
+.dark .ofv-markdown-body { background:var(--ofv-surface-muted) !important; color:var(--ofv-text) !important; }
+.dark .ofv-code-body, .dark .ofv-panel, .dark .ofv-text-block { background:var(--ofv-bg) !important; color:var(--ofv-text) !important; }
+.dark textarea, .dark [contenteditable="true"], .dark [role="textbox"] { background-color:var(--muted) !important; color:var(--foreground) !important; }
+.bg-muted\/30 { background-color:color-mix(in srgb, var(--muted) 30%, transparent) !important; }
+.bg-muted\/50 { background-color:color-mix(in srgb, var(--muted) 50%, transparent) !important; }
+.hover\:bg-muted\/30:hover { background-color:color-mix(in srgb, var(--muted) 30%, transparent) !important; }
+.hover\:bg-muted\/50:hover { background-color:color-mix(in srgb, var(--muted) 50%, transparent) !important; }

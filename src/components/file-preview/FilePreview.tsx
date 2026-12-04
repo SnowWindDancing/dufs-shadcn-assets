@@ -16,7 +16,7 @@ export function FilePreview() {
 
   const fileName = baseNameFromUrl(state.selectedPath)
   const editable = isEditable(fileName)
-  const isTextLike = [".txt", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg",
+  const isTextLike = [".md", ".mdx", ".txt", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg",
     ".conf", ".log", ".csv", ".tsv", ".html", ".htm", ".css", ".js", ".ts", ".tsx", ".jsx",
     ".rs", ".py", ".rb", ".go", ".java", ".c", ".cpp", ".h", ".sh", ".bash", ".zsh",
     ".sql", ".r", ".lua", ".php", ".swift", ".kt", ".scala", ".elm", ".ex", ".exs", ".erl",

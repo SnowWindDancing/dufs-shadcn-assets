@@ -23,7 +23,7 @@ export function ReadmePreview({ currentPath, hasReadme }: Props) {
       file: filePath + "?_t=" + Date.now(),
       fileName: "README.md",
       plugins: [textPlugin()],
-      theme: "auto",
+      theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
       toolbar: false,
     })
 

@@ -69,7 +69,7 @@ export function OfvPreview({ filePath }: Props) {
       height: "100%",
       width: "100%",
       plugins,
-      theme: "auto",
+      theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
       toolbar: true,
     })
 
