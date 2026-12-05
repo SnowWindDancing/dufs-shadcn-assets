@@ -65,8 +65,25 @@ function markAllStale(nodes: TreeStateNode[]): TreeStateNode[] {
 
 function reducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
-    case "TREE_REPLACE_ROOT":
-      return { ...state, tree: action.nodes }
+    case "TREE_REPLACE_ROOT": {
+      // 刷新根节点时按路径合并旧节点，保留已展开子节点及其折叠状态
+      const mergeChildren = (
+        nodes: TreeStateNode[],
+        oldNodes: TreeStateNode[],
+      ): TreeStateNode[] => {
+        return nodes.map(node => {
+          const old = oldNodes.find(o => o.element.path === node.element.path)
+          if (!old) return node
+          return {
+            ...node,
+            children: old.children,
+            stale: old.stale,
+            loaded: old.loaded,
+          }
+        })
+      }
+      return { ...state, tree: mergeChildren(action.nodes, state.tree) }
+    }
 
     case "TREE_SET_CHILDREN": {
       const { parentPath, entries } = action
@@ -95,7 +112,18 @@ function reducer(state: AppState, action: AppAction): AppState {
       }
 
       if (parentPath === "/" || parentPath === "") {
-        const nodes = wrapped(entries, null)
+        // 根目录刷新：按路径复用旧节点，保留已展开的子节点，避免整个文件树被折叠
+        const nodes = entries.map(entry => {
+          const existing = state.tree.find(n => n.element.path === entry.path)
+          if (existing) {
+            return {
+              ...existing,
+              element: entry,
+              loaded: existing.loaded || existing.children !== null,
+            }
+          }
+          return { element: entry, parent: null, children: null, stale: false, loaded: false }
+        })
         return { ...state, tree: nodes, loadingPath: null }
       }
 

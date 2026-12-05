@@ -86,9 +86,33 @@ export function ActionButtons() {
     const params = new URLSearchParams(window.location.search)
     const q = params.get("q")
     const path = q ? state.currentPath + "?q=" + encodeURIComponent(q) : state.currentPath
-    const data = await fetchIndexData(path)
-    dispatch({ type: "TREE_REPLACE_ROOT", nodes: [] })
-    dispatch({ type: "SET_CURRENT", path: state.currentPath, data })
+    const currentDir = state.currentPath.replace(/\/$/, "") || "/"
+
+    try {
+      // 刷新当前目录内容与根目录文件树，同时保留已展开的子节点状态
+      const [data, rootData, currentDirData] = await Promise.all([
+        fetchIndexData(path),
+        currentDir === "/" ? Promise.resolve(null) : fetchIndexData("/"),
+        q ? fetchIndexData(currentDir || "/") : Promise.resolve(null),
+      ])
+
+      if (rootData?.paths) {
+        dispatch({
+          type: "TREE_SET_CHILDREN",
+          parentPath: "/",
+          entries: pathsToEntries(rootData.paths, "/"),
+        })
+      }
+      const dirData = q ? currentDirData : data
+      if (dirData?.paths) {
+        dispatch({
+          type: "TREE_SET_CHILDREN",
+          parentPath: currentDir,
+          entries: pathsToEntries(dirData.paths, dirData.href),
+        })
+      }
+      dispatch({ type: "SET_CURRENT", path: state.currentPath, data })
+    } catch {}
   }
 
   return (
