@@ -1,0 +1,17 @@
+[Unit]
+Description=dufs file server (dufs-shadcn-assets)
+Documentation=file:///home/administrator/workspace/dufs-shadcn-assets/README.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/home/administrator/workspace/dufs-shadcn-assets
+ExecStart=/home/administrator/.local/bin/dufs / -p 8081 --bind 0.0.0.0 --allow-all --assets /home/administrator/workspace/dufs-shadcn-assets/dist
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
