@@ -155,6 +155,23 @@
   filter: brightness(0.9) saturate(1.1);
 }
 
+/* ScrollPane 自绘滚动条：隐藏浏览器原生滚动条（含 overlay 模式） */
+.scroll-pane {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-pane::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scroll-pane-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+}
+.scroll-pane-thumb:hover {
+  background-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+}
+
 /* 滚动条 — 始终可见，使用 muted-foreground 适配深浅色主题 */
 @layer base {
   * {

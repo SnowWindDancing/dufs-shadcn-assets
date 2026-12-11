@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from "react"
 import { fetchFileContent } from "@/api/dufs"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { ScrollPane } from "@/components/layout/ScrollPane"
 import hljs from "highlight.js"
 import { injectHljsTheme } from "@glitchoff/markify"
 
@@ -60,10 +60,10 @@ export function TextPreview({ filePath }: Props) {
   if (content === null) return <div className="p-4 text-sm text-muted-foreground">Loading...</div>
 
   return (
-    <ScrollArea className="h-full">
-      <pre className="p-4 text-[13px] font-mono leading-relaxed bg-muted rounded-lg border border-border">
-        <code dangerouslySetInnerHTML={{ __html: highlighted || "" }} className="!bg-transparent block" />
+    <ScrollPane className="p-4">
+      <pre className="text-[13px] font-mono leading-relaxed bg-muted rounded-lg border border-border">
+        <code dangerouslySetInnerHTML={{ __html: highlighted || "" }} className="!bg-transparent block p-4" />
       </pre>
-    </ScrollArea>
+    </ScrollPane>
   )
 }
