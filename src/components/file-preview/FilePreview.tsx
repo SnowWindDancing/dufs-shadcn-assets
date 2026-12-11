@@ -3,6 +3,7 @@ import { useAppState } from "@/context/AppContext"
 import { baseNameFromUrl, pushHistory } from "@/api/dufs"
 import { isEditable } from "@/lib/utils"
 import { TextPreview } from "./TextPreview"
+import { MarkdownPreview } from "./MarkdownPreview"
 import { EditPreview } from "./EditPreview"
 import { OfvPreview } from "./OfvPreview"
 import { X, Pen, RefreshCw } from "lucide-react"
@@ -16,7 +17,8 @@ export function FilePreview() {
 
   const fileName = baseNameFromUrl(state.selectedPath)
   const editable = isEditable(fileName)
-  const isTextLike = [".md", ".mdx", ".txt", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg",
+  const isMarkdown = /\.(md|markdown)$/i.test(fileName)
+  const isTextLike = [".md", ".markdown", ".mdx", ".txt", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg",
     ".conf", ".log", ".csv", ".tsv", ".html", ".htm", ".css", ".js", ".ts", ".tsx", ".jsx",
     ".rs", ".py", ".rb", ".go", ".java", ".c", ".cpp", ".h", ".sh", ".bash", ".zsh",
     ".sql", ".r", ".lua", ".php", ".swift", ".kt", ".scala", ".elm", ".ex", ".exs", ".erl",
@@ -73,6 +75,8 @@ export function FilePreview() {
               onSave={() => setEditing(false)}
               onCancel={() => setEditing(false)}
             />
+          ) : isMarkdown ? (
+            <MarkdownPreview key={refreshKey} filePath={state.selectedPath} />
           ) : (
             <TextPreview key={refreshKey} filePath={state.selectedPath} />
           )
