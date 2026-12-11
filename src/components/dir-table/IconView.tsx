@@ -1,6 +1,6 @@
 import { useAppState } from "@/context/AppContext"
 import { fetchIndexData, deletePath, newUrl, pushHistory } from "@/api/dufs"
-import { formatFileSize, formatDirSize, pathsToEntries, fileLinkUrl, copyText } from "@/lib/utils"
+import { formatFileSize, formatDirSize, pathsToEntries, copyText } from "@/lib/utils"
 import { Download, Trash2, ArrowRightLeft, FolderSymlink, FileSymlink, Folder, Copy } from "lucide-react"
 import { VscFileIcon } from "@/components/file-tree/VscFileIcon"
 import { useEffect, useState } from "react"
@@ -89,8 +89,8 @@ export function IconView() {
     a.click()
   }
 
-  const handleCopyLink = async (item: PathItem) => {
-    await copyText(fileLinkUrl(state.currentPath, item))
+  const handleCopyPath = async (item: PathItem) => {
+    await copyText(decodeURIComponent(newUrl(state.currentPath, item.name)))
   }
 
   const handleDelete = async () => {
@@ -185,9 +185,9 @@ export function IconView() {
                 </span>
               </ContextMenuTrigger>
               <ContextMenuContent>
-                <ContextMenuItem onClick={() => handleCopyLink(item)}>
+                <ContextMenuItem onClick={() => handleCopyPath(item)}>
                   <Copy />
-                  Copy Link
+                  Copy Path
                 </ContextMenuItem>
                 <ContextMenuItem onClick={() => downloadItem(item)}>
                   <Download />

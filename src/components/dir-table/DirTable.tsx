@@ -4,14 +4,13 @@ import {
 import { Button } from "@/components/ui/button"
 import { useAppState } from "@/context/AppContext"
 import { fetchIndexData, deletePath, newUrl, pushHistory } from "@/api/dufs"
-import { formatFileSize, formatDirSize, formatMtime, pathsToEntries } from "@/lib/utils"
+import { formatFileSize, formatDirSize, formatMtime, pathsToEntries, copyText } from "@/lib/utils"
 import { Download, Trash2, ArrowRightLeft, FolderSymlink, FileSymlink, Folder, Copy } from "lucide-react"
 import { VscFileIcon } from "@/components/file-tree/VscFileIcon"
 import { useEffect, useState } from "react"
 import { DeleteDialog } from "@/components/dialogs/DeleteDialog"
 import { MoveRenameDialog } from "@/components/dialogs/MoveRenameDialog"
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu"
-import { fileLinkUrl, copyText } from "@/lib/utils"
 import type { PathItem } from "@/types/dufs"
 
 function getIcon(pathType: string, filename?: string) {
@@ -100,8 +99,8 @@ export function DirTable() {
     a.click()
   }
 
-  const handleCopyLink = async (item: PathItem) => {
-    await copyText(fileLinkUrl(state.currentPath, item))
+  const handleCopyPath = async (item: PathItem) => {
+    await copyText(decodeURIComponent(newUrl(state.currentPath, item.name)))
   }
 
   const handleDelete = async () => {
@@ -185,9 +184,9 @@ export function DirTable() {
                   </TableCell>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
-                  <ContextMenuItem onClick={() => handleCopyLink(item)}>
+                  <ContextMenuItem onClick={() => handleCopyPath(item)}>
                     <Copy />
-                    Copy Link
+                    Copy Path
                   </ContextMenuItem>
                   <ContextMenuItem onClick={() => downloadItem(item)}>
                     <Download />

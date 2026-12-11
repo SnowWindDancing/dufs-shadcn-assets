@@ -1,5 +1,6 @@
-import { ChevronRight, Folder, FolderOpen } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { ChevronRight, Folder, FolderOpen, Copy } from "lucide-react"
+import { cn, copyText } from "@/lib/utils"
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"
 import type { TreeStateNode } from "@/types/dufs"
 import { VscFileIcon } from "./VscFileIcon"
 
@@ -20,22 +21,24 @@ export function TreeNodeComponent({ node, depth, loading, selected, onToggle, on
   const expanded = node.children !== null && !node.stale
 
   return (
-    <div
-      className={cn(
-        "flex items-center gap-1.5 w-full py-1 text-[13px] rounded-md text-left",
-        "transition-colors duration-100 leading-tight cursor-pointer group",
-        "hover:bg-gray-100 dark:hover:bg-white/10",
-        selected && "bg-gray-100 dark:bg-white/10 font-semibold"
-      )}
-      style={{ paddingLeft: depth * 16 + 8, paddingRight: 8 }}
-      onClick={() => {
-        if (element.isDir) {
-          onNavigate(element.path)
-        } else {
-          onSelect(element.path)
-        }
-      }}
-    >
+    <ContextMenu>
+      <ContextMenuTrigger
+        render={<div />}
+        className={cn(
+          "flex items-center gap-1.5 w-full py-1 text-[13px] rounded-md text-left",
+          "transition-colors duration-100 leading-tight cursor-pointer group",
+          "hover:bg-gray-100 dark:hover:bg-white/10",
+          selected && "bg-gray-100 dark:bg-white/10 font-semibold"
+        )}
+        style={{ paddingLeft: depth * 16 + 8, paddingRight: 8 }}
+        onClick={() => {
+          if (element.isDir) {
+            onNavigate(element.path)
+          } else {
+            onSelect(element.path)
+          }
+        }}
+      >
       <button
         onClick={(e) => {
           e.stopPropagation()
@@ -68,6 +71,13 @@ export function TreeNodeComponent({ node, depth, loading, selected, onToggle, on
           <span className="ml-auto size-3 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin shrink-0" />
         )}
       </div>
-    </div>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem onClick={() => copyText(decodeURIComponent(element.path))}>
+          <Copy />
+          Copy Path
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
   )
 }
